@@ -1,8 +1,35 @@
-# CAIN-42 ASCENT-1: frozen plan, published before the results
+# CAIN-42 ASCENT-1: does discovery compound at fixed compute?
 
 AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external scientific replications: 0
 
-**Status on 15 December 2026, 19:45 UTC: running, with 293 of 420 main rows written. No result has been computed, and none is reported here.** Results will be added when both runs finish, whichever way they go.
+**Answer: no. More rounds of learning from its own discoveries did not help.** Going from one feedback step to three lost a little at both compute sizes. Invented inverse operators and the learned guide did help, compared with plain search. Both runs passed their preregistered validity checks.
+
+## Results
+Change in the share of 150 tasks solved, 30 seeds, with the 95% interval:
+
+| Test | 16M operations | 4M operations |
+|---|---|---|
+| P1: one feedback step helps | +1.7 points (-0.3 to 3.9): **inconclusive** | +2.1 points (0.2 to 4.2): **real, but below the bar** |
+| P2: two further rounds help again (compounding) | -0.7 points (-2.2 to 0.9): **no meaningful gain** | -1.1 points (-2.7 to 0.7): **no meaningful gain** |
+| P3: beats handwritten operators | -0.4 points (-2.6 to 1.9): **no meaningful gain** | +1.4 points (-1.2 to 4.0): **inconclusive** |
+| P4: what the guide learned matters | +3.8 points (2.1 to 5.8): **supported** | +3.0 points (1.4 to 4.8): **real, but below the bar** |
+
+Average tasks solved out of 150:
+
+| Version | 16M | 4M |
+|---|---|---|
+| Plain search | 58.5 | 43.4 |
+| Learning from no earlier round (D1) | 70.3 | 56.0 |
+| One feedback step (D2) | 72.9 | 59.2 |
+| Three feedback steps (D4) | 71.9 | 57.6 |
+| Seven feedback steps (D8) | 69.1 | 55.5 |
+| Handwritten operators, one feedback step | 74.8 | 57.8 |
+| D1 with four times the compute | 79.9 | 70.6 |
+
+Extra compute helped more than extra feedback. The first feedback step showed a small gain, which did not reach the preregistered bar at either size. Further steps showed no gain, so this is not evidence of recursive self-improvement.
+
+## Deviation from the plan
+The 16M run stopped at 20:33 UTC with 352 of 420 rows written, for an unconfirmed reason (probably the controlling session closing). It was resumed at 22:01 UTC with the unchanged frozen launcher, which fills in missing rows only. No scores had been computed. The ledger therefore has two freeze entries. This repository published the plan while the run was in progress, not before it started; the outside timestamp predates the start.
 
 ## Question
 When total compute is fixed, does a discovery process do better by learning from its own earlier discoveries than by simply searching deeper?
@@ -22,6 +49,8 @@ The [preregistration](freeze/ASCENT1_PREREGISTRATION.md) gives the bars, statist
 - `ascent/`: search engine, scorer, analysis and tasks
 - `organism/`: the governed runner that started the run, and 56 attack tests
 - `pilots/`: development runs from before the freeze
+- `results/`: every raw row, score and analysis for both runs (`main` is 16M, `small` is 4M)
+- `freeze/launch.log` and `freeze/EVIDENCE_LEDGER.jsonl`: the run record, including the interruption
 
 Check the frozen files and the timestamp:
 ```
