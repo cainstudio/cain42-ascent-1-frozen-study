@@ -1,0 +1,4 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Python 3.14.4
+7.0.0-44-generic x86_64
+gcc -O3 -march=x86-64-v2 -shared -fPIC -o libascent.so ascent.c

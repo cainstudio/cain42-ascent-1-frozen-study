@@ -1,0 +1,4 @@
+Third-party tasks, reformatted for this study:
+- BIG-bench list functions, https://github.com/google/BIG-bench, Apache License 2.0
+- 1D-ARC, https://github.com/khalil-research/1D-ARC, MIT License
+These tasks keep their original licences (https://www.apache.org/licenses/LICENSE-2.0 and the LICENSE file of 1D-ARC).
