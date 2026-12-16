@@ -1,6 +1,6 @@
 # CAIN-42 ASCENT-1: does discovery compound at fixed compute?
 
-AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · Independent external scientific replications: 0
+AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External verification of this repository: open
 
 **Answer: no. More rounds of learning from its own discoveries did not help.** Going from one feedback step to three lost a little at both compute sizes. Invented inverse operators and the learned guide did help, compared with plain search. Both runs passed their preregistered validity checks.
 
@@ -65,3 +65,6 @@ openssl ts -reply -in ../freeze/FROZEN.sha256.tsr -text
 - Some scripts contain private folder paths, kept because they are part of the frozen record. `launch.py` and `test_parity.py` need editing to run elsewhere.
 
 Tasks come from BIG-bench and 1D-ARC: see [NOTICE](NOTICE). Later work: [Superorganism V8](https://github.com/cainstudio/cain42-superorganism-v8-autonomous-scientific-evolution).
+
+## External verification of CAIN-42
+[Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) signed a paid offline review of 100 public repositories (165 checks, 8 December 2026). [Darla Brown](https://zenodo.org/records/25246277) signed a reproduction of the frozen KSR-81R engine (15 December 2026; raw output not public yet). Neither covered this repository.
